@@ -1,0 +1,24 @@
+{
+  "system_name": "UniShop - Plataforma de Librería Universitaria",
+  "description": "Aplicación monolítica Java que maneja venta de libros, compra de usados, gestión de materiales de curso y cuentas estudiantiles.",
+  "modules": [
+    {"name": "CuentasEstudiantes", "description": "Registro, login, perfiles, métodos de pago"},
+    {"name": "CatalogoCursos", "description": "Cursos, secciones, materiales requeridos por curso"},
+    {"name": "Inventario", "description": "Stock de libros, ubicaciones de almacén, órdenes a proveedores"},
+    {"name": "ProcesamientoOrdenes", "description": "Carrito, checkout, pago, seguimiento de órdenes"},
+    {"name": "ProgramaRecompra", "description": "Evaluación de condición de libros usados, pricing, crédito estudiantil"}
+  ],
+  "shared_database": "Base de datos PostgreSQL única con 47 tablas",
+  "known_issues": [
+    "Todos los módulos comparten una tabla 'books'",
+    "ProcesamientoOrdenes consulta directamente las tablas de CuentasEstudiantes para info de pago",
+    "ProgramaRecompra dispara actualizaciones de inventario mediante escrituras directas a BD",
+    "Estado de sesión almacenado en memoria del servidor de aplicaciones"
+  ],
+  "constraints": {
+    "max_latency_ms": 500,
+    "consistency_requirement": "eventual",
+    "team_size": 12,
+    "max_team_per_service": 4
+  }
+}
